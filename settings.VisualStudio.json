@@ -1,0 +1,7 @@
+/* Visual Studio Settings File */
+{
+  "textEditor.codeCompletions.preferences.acceptPartialSuggestionLine": false,
+  "textEditor.codeCompletions.preferences.acceptPartialSuggestionWord": false,
+  "textEditor.codeCompletions.preferences.useColorizedText": false,
+  "textEditor.codeCompletions.general.codeCompletionsProviders": []
+}
