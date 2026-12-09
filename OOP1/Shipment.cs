@@ -4,20 +4,14 @@ using System.Text;
 
 namespace OOP1
 {
-    internal struct Shipment
+    public class Shipment
     {
         private string trackingCode;
         private string description;
         private decimal weight;
         private decimal deliveryFee;
-        private string destination;
-        public string Destination {
-             get { return destination; }
-             set
-            {
-                destination = value;
-            }
-        }
+        public DeliveryAddress Destination { get; set; }
+      
 
 
         public string TrackingCode
@@ -61,29 +55,31 @@ namespace OOP1
         }
 
 
-        public decimal EstimatedCost
+        public virtual decimal EstimatedCost
         {
             get { return (deliveryFee+(weight*5)); }
         }
 
         public Shipment(string trackingCode)
         {
+            if (string.IsNullOrWhiteSpace(trackingCode))
+                throw new ArgumentException("tracking code cant be null or whitespace");
             TrackingCode = trackingCode;
             Description = "Unknown";
             Weight = 1;
             DeliveryFee = 50;
-            destination = "def destination";
+            Destination = new DeliveryAddress();
 
 
         }
 
-        public Shipment(string trackingCode, string description, decimal weight, decimal deliveryFee,string destinationn)
+        public Shipment(string trackingCode, string description, decimal weight, decimal deliveryFee,DeliveryAddress? destination):this(trackingCode)
         {
             TrackingCode = trackingCode;
             Description = description;
             Weight = weight;
             DeliveryFee = deliveryFee;
-            destination = destinationn;
+            Destination = destination ?? new DeliveryAddress();
 
         }
 
@@ -94,7 +90,7 @@ namespace OOP1
 
         public void PrintShipment()
         {
-            Console.WriteLine($"Shipment details >> trackingCode is {trackingCode},description is {description},weight is {weight},deliveryFee is {deliveryFee},destination is {destination} ");
+            Console.WriteLine($"Shipment details >> trackingCode is {trackingCode},description is {description},weight is {weight},deliveryFee is {deliveryFee},destination is {Destination.GetFullAddress()} ");
         }
 
 
