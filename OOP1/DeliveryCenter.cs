@@ -8,18 +8,18 @@ namespace OOP1
     {
          private Shipment[]shipments;
         private string centerName;
-
-        public DeliveryCenter(){ shipments = new Shipment[20]; }
+        private int capacity = 20;
+        public DeliveryCenter(){ shipments = new Shipment[capacity]; }
 
         public Shipment this[int index]
         {
             get {
-                if (index > 9 || index < 0)
+                if (index >= capacity || index < 0)
                     return new Shipment("00");
                 return shipments[index]; }
             set
             {
-                if (index > 9 || index < 0) return;
+                if (index >= capacity || index < 0) return;
                     shipments[index] = value; }
         }
 
@@ -87,7 +87,7 @@ namespace OOP1
 
         }
 
-
+        public Driver Driver { get; set; }
 
 
 

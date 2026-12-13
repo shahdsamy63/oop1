@@ -11,186 +11,100 @@
 
             #region Part 01 : Theoretical Questions
 
-            //Q1 a >> class is refrence type and can be inherited and struct is value type and cant be inherited.
-            //   b >> because classes allow inheritance.
+            /*Q1 a >> Method Overloading is allow class to have same method name with different paramters (order,type,number).
+                      Method Overriding allow derived class to do different implementation for a method in parent class.  */
 
-            //Q2 a >> shipment.
-            //   b >> ExpressShipment.
-            //   c >> trackingCode property.
-            //   d >> because its better for code reusabilty and maintainance.
+            /*   b >> Static Binding is to determine which method to call (according to the refrence type) during compile time ,its faster and happens with method overloading,method hiding.
+                      Dynamic Binding is to determine which method to call (according to the object) during run time ,its slower and happens with method overriding. */
+
+
+            //Q2 a >> to prevent inheriting this class.
+            //   b >> sealed class this class cant be inherited ,sealed method this method can be inherited but cant be overriden.
+            //   c >> no because sealed keyword stops overriding.
 
             #endregion
+
+
 
 
             #region Part 02 : Practical
 
-            DeliveryCenter dc = new();
-
-            Console.WriteLine("enter center name");
-            dc.CenterName = Console.ReadLine();
-
-
-
-            string trackingCode, description, city, street;
-            decimal weight, deliveryFee;
-            int buildingNumber;
-
-            DeliveryAddress da;
+            Driver driver = new();
+            driver.DriverId = 1;
+            driver.FullName = "Ahmed Mohamed";
+            driver.PhoneNumber = "2345678765";
+            DeliveryCenter deliveryCenter = new();
+            deliveryCenter.Driver = driver;
+            Console.WriteLine($"Driver : {deliveryCenter.Driver.FullName}");
+            Console.WriteLine("=============================================");
 
 
-            //7
-            for(int i = 0; i < 3; ++i)
+            DeliveryAddress d = new("cairo", "street12", 5);
+            StandardShipment standard = new("101","mobile",2,100,d);
+            ExpressShipment express = new("102","laptop",4,200,d,100);
+            InternationalShipment international = new("103","ipad",3,300,d,"US",200);
+            deliveryCenter.AddShipment(standard);
+            deliveryCenter.AddShipment(express);
+            deliveryCenter.AddShipment(international);
+            deliveryCenter.PrintAllShipments();
+            Console.WriteLine("=============================================");
+
+
+            Console.WriteLine("Printing Using DeliveryHelper...");
+            DeliveryHelper.PrintShipmentDetails(standard);
+            DeliveryHelper.PrintShipmentDetails(express);
+            DeliveryHelper.PrintShipmentDetails(international);
+            Console.WriteLine("=============================================");
+
+
+            Shipment shipment = standard;
+            Console.WriteLine($"Original Weight : {standard.Weight} KG");
+            shipment.UpdateWeight(5);
+            Console.WriteLine($"Updated Weight : {standard.Weight} KG");
+            shipment.UpdateWeight(2, 10);
+            Console.WriteLine($"Updated Weight After Packing : {standard.Weight} KG");
+            Console.WriteLine("=============================================");
+
+            Shipment[] shipments = { standard, express, international };
+            foreach(Shipment s in shipments)
+            {s.PrintShipment(); }
+            Console.WriteLine("=============================================");
+
+
+            //sealed class >>  we cant inherit from CompletedShipment class as its sealed.
+
+            /*sealed method  >> child class cant override sealed method it will give compilation error and we should use method hiding to use it.
+            //public override void GenerateCustomsReport()
             {
-                if(i == 0) Console.WriteLine("Standard Shipment Data >>>");
-                if (i == 1) Console.WriteLine("Express Shipment Data >>>");
-                if (i == 2) Console.WriteLine("International Shipment Data >>>");
-
-                Console.Clear();
-                Console.WriteLine("enter tracking code");
-                trackingCode = Console.ReadLine();
-
-                Console.WriteLine("enter description");
-                description = Console.ReadLine();
-
-                Console.WriteLine("enter weight");
-                weight = decimal.Parse(Console.ReadLine());
-
-                Console.WriteLine("enter delivery fee");
-                deliveryFee = decimal.Parse(Console.ReadLine());
-
-                Console.WriteLine("enter city");
-                city = Console.ReadLine();
-
-                Console.WriteLine("enter street");
-                street = Console.ReadLine();
-
-                Console.WriteLine("enter buildingNumber");
-                buildingNumber = int.Parse(Console.ReadLine());
-
-                da = new DeliveryAddress(city, street, buildingNumber);
-
-                if (i == 0) 
-                {StandardShipment standard = new StandardShipment(trackingCode, description, weight, deliveryFee, da);
-                    dc.AddShipment(standard);
-                }
-                if (i == 1) 
-                {ExpressShipment express = new ExpressShipment(trackingCode, description, weight, deliveryFee, da, 100);
-                    dc.AddShipment(express);
-                    Console.WriteLine(express.EstimatedCost);
-                }
-                if (i == 2) {InternationalShipment international = new InternationalShipment(trackingCode, description, weight, deliveryFee, da, "US", 200);
-                    dc.AddShipment(international);
-                    Console.WriteLine(international.EstimatedCost);
-
-                }
-
+                base.GenerateCustomsReport();
             }
 
-
-
-            //8
-            dc.PrintAllShipments();
-
-            //9
-            Console.WriteLine("enter tracking code to search");
-            Shipment trackcode = dc[Console.ReadLine()];
-           trackcode.PrintShipment();
-            
-            // 10
-            Console.WriteLine("Enter Tracking Code to Remove:");
-            Console.WriteLine(dc.RemoveShipment(Console.ReadLine()));
-
-            //11
-            Console.WriteLine("remaining shipments:");
-            dc.PrintAllShipments();
-            
-            #endregion
-
-
-
-            #endregion
-
-
-
-
-
-
-
-
-
-
-            #region  DeliveryCenter 
-
-            //DeliveryCenter d = new();
-
-            //for(int i = 1; i<=1; ++i)
-            //{
-            //    Console.WriteLine("enter shipment 1 data");
-
-            //    Console.WriteLine("enter tracking code");
-            //    string trackingCode = Console.ReadLine();
-
-            //    Console.WriteLine("enter description");
-            //    string description = Console.ReadLine();
-
-            //    Console.WriteLine("enter weight");
-            //    decimal weight = decimal.Parse(Console.ReadLine());
-
-            //    Console.WriteLine("enter delivery fee");
-            //    decimal deliveryFee =decimal.Parse( Console.ReadLine()); 
-
-            //    Console.WriteLine("enter city");
-            //    string city = Console.ReadLine();
-
-            //    Console.WriteLine("enter street");
-            //    string street = Console.ReadLine();
-
-            //    Console.WriteLine("enter buildingNumber");
-            //    int buildingNumber = int.Parse(Console.ReadLine());
-
-            //    DeliveryAddress da = new DeliveryAddress(city,street,buildingNumber);
-            //    Shipment s = new Shipment(trackingCode, description, weight, deliveryFee,da );
-            //    d.AddShipment(s);
-
-            //}
-
-
-
-
-            //for (int i = 0; i <1 ; ++i)
-            //{
-            //    if (d[i].TrackingCode != null)
-            //    {
-
-            //        d[i].PrintShipment();
-
-            //    }
-            //}
-
-
-            //Console.WriteLine("enter tracking code");
-            //string trackcode = Console.ReadLine();
-            //for (int i = 0; i < 1; ++i)
-            //{
-            //    if (d[i].TrackingCode ==  trackcode)
-            //    {
-
-            //        d[i].PrintShipment();
-
-            //    }
-
-            //}
-
-
-            #endregion
-
-
-
-
-
-
-
+        public new void GenerateCustomsReport()
+        {
+            Console.WriteLine("hiding method");
         }
+            */
+            #endregion
+
+
+
+            #endregion
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    }
 
     }
 }

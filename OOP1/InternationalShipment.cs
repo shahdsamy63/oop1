@@ -40,6 +40,17 @@ namespace OOP1
             get { return (base.EstimatedCost + customsFee); }
         }
 
+        public override void PrintShipment()
+        {
+            Console.WriteLine($"Shipment details >> trackingCode : {TrackingCode},description : {Description},weight : {Weight},deliveryFee : {DeliveryFee},Destination Country : {DestinationCountry},Custom Fee : {CustomsFee},Estimated Cost : {EstimatedCost} ");
+        }
+
+        public virtual void GenerateCustomsReport()
+        {
+
+        }
+
+
 
     }
 }

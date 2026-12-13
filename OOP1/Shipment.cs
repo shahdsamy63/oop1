@@ -88,9 +88,19 @@ namespace OOP1
             if (newFee > 0) DeliveryFee = newFee;
         }
 
-        public void PrintShipment()
+        public virtual void PrintShipment()
         {
             Console.WriteLine($"Shipment details >> trackingCode is {trackingCode},description is {description},weight is {weight},deliveryFee is {deliveryFee},destination is {Destination.GetFullAddress()} ");
+        }
+
+        public void UpdateWeight(decimal shipmentWeight)
+        {
+            Weight = shipmentWeight;
+        }
+
+        public void UpdateWeight(decimal shipmentWeight,decimal extraWeight)
+        {
+            Weight = shipmentWeight+extraWeight;
         }
 
 

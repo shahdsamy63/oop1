@@ -24,6 +24,11 @@ namespace OOP1
             get { return (base.EstimatedCost + extraFee); }
         }
 
+        public override void PrintShipment()
+        {
+            Console.WriteLine($"Shipment details >> trackingCode : {TrackingCode},description : {Description},weight : {Weight},deliveryFee : {DeliveryFee},Extra Fee : {ExtraFee},Estimated Cost : {EstimatedCost} ");
+        }
+
 
     }
 }
